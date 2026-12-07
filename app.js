@@ -384,3 +384,35 @@ if (formaAllagis) {
     }
   });
 }
+
+const formaAkyrosis = document.getElementById("forma-akyrosis");
+
+if (formaAkyrosis) {
+  formaAkyrosis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const code = document.getElementById("kodikos-akyrosis").value.trim();
+    const email = document.getElementById("email-akyrosis").value.trim();
+    const minima = document.getElementById("minima-akyrosis");
+
+    deixeMinima(minima, "", "");
+
+    const apantisi = await steileAitima(
+      "DELETE",
+      "api/bookings/" + encodeURIComponent(code),
+      { email }
+    );
+
+    if (apantisi.ok) {
+      deixeMinima(minima, apantisi.data.message, "epitixia");
+      formaAkyrosis.reset();
+      await fortoseKratiseis();
+    } else {
+      deixeMinima(
+        minima,
+        apantisi.data.error || "Η ακύρωση απέτυχε.",
+        "lathos"
+      );
+    }
+  });
+}

@@ -187,6 +187,34 @@ def create_booking():
     return jsonify({"code": code, "room": room, "date": d, "time": t, "name": name}), 201
 
 
+@app.delete("/api/bookings/<code>")
+def delete_booking(code):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Πρέπει να στείλετε το email ως JSON."}), 400
+
+    email = str(data.get("email", "")).strip()
+
+    with get_db() as db:
+        booking = db.execute(
+            "SELECT email FROM bookings WHERE code = ?",
+            (code,)
+        ).fetchone()
+
+        if booking is None:
+            return jsonify({"error": "Δεν υπάρχει κράτηση με αυτόν τον κωδικό."}), 404
+
+        if booking["email"] != email:
+            return jsonify({"error": "Το email δεν αντιστοιχεί στην κράτηση."}), 403
+
+        db.execute(
+            "DELETE FROM bookings WHERE code = ?",
+            (code,)
+        )
+
+    return jsonify({"message": "Η κράτηση ακυρώθηκε επιτυχώς."}), 200
+
+
 # ---------- Σφάλματα ----------
 @app.put("/api/bookings/<code>")
 def update_booking(code):
