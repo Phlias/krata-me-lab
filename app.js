@@ -347,3 +347,40 @@ if (document.body.dataset.page === "kratiseis") fortoseKratiseis();
      if (forma) { forma.addEventListener("submit", ...); }
    Μπορείτε να χρησιμοποιήσετε τις steileAitima, deixeMinima
    και fortoseKratiseis. */
+
+const formaAllagis = document.getElementById("forma-allagis");
+if (formaAllagis) {
+  const pedioImeras = document.getElementById("allagi-imera");
+  pedioImeras.min = simeraIso();
+
+  formaAllagis.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const minima = document.getElementById("minima-allagis");
+    const code = document.getElementById("allagi-kodikos").value.trim();
+    const email = document.getElementById("allagi-email").value.trim();
+    const date = pedioImeras.value;
+    const time = document.getElementById("allagi-ora").value;
+
+    if (!code) {
+      deixeMinima(minima, "Συμπληρώστε τον κωδικό κράτησης.", "lathos");
+      return;
+    }
+
+    const apantisi = await steileAitima(
+      "PUT",
+      "api/bookings/" + encodeURIComponent(code),
+      { email, date, time }
+    );
+
+    if (apantisi.ok) {
+      deixeMinima(minima, apantisi.data.message || "Η κράτηση ενημερώθηκε.", "epitixia");
+      formaAllagis.reset();
+      await fortoseKratiseis();
+    } else if (apantisi.server) {
+      deixeMinima(minima, apantisi.data.error || "Κάτι πήγε στραβά.", "lathos");
+    } else {
+      deixeEpideixi();
+      deixeMinima(minima, apantisi.data.error || "Δεν υπάρχει σύνδεση με τον server.", "lathos");
+    }
+  });
+}
