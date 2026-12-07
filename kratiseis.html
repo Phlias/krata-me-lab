@@ -22,6 +22,7 @@
   </header>
 
   <main id="kyrio" class="periektis">
+
     <p id="epideixi" class="epideixi" hidden>Λειτουργία επίδειξης: ο server δεν απαντά, οπότε τα δεδομένα είναι ψεύτικα και τίποτα δεν αποθηκεύεται.</p>
 
     <h1>Καταχωρισμένες κρατήσεις</h1>
@@ -44,6 +45,39 @@
         </table>
       </div>
       <p id="minima-pinaka" class="minima" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="titlos-allagis">
+      <h2 id="titlos-allagis">Αλλαγή ημέρας ή ώρας</h2>
+      <form id="forma-allagis">
+        <p>
+          <label for="allagi-kodikos">Κωδικός κράτησης</label>
+          <input id="allagi-kodikos" name="code" type="text" required placeholder="π.χ. ΚΡ-4821">
+        </p>
+        <p>
+          <label for="allagi-email">Email</label>
+          <input id="allagi-email" name="email" type="email" required placeholder="π.χ. it2xxxx@hua.gr">
+        </p>
+        <p>
+          <label for="allagi-imera">Νέα ημερομηνία</label>
+          <input id="allagi-imera" name="date" type="date" required>
+        </p>
+        <p>
+          <label for="allagi-ora">Νέα ώρα</label>
+          <select id="allagi-ora" name="time" required>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+          </select>
+        </p>
+        <button type="submit" class="koumpi">Αποθήκευση αλλαγής</button>
+        <p id="minima-allagis" class="minima" role="status"></p>
+      </form>
     </section>
 
   </main>
